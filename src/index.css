@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 96%;
+    --foreground: 213 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 213 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 30% 15%;
+
+    --primary: 211 85% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 211 60% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 15% 90%;
+    --muted-foreground: 213 10% 45%;
+
+    --accent: 45 95% 55%;
+    --accent-foreground: 213 30% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 85%;
+    --input: 210 20% 85%;
+    --ring: 211 85% 35%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 211 85% 25%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 211 85% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 211 70% 30%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 211 60% 35%;
+    --sidebar-ring: 211 85% 50%;
+
+    --login-gradient-from: 211 85% 20%;
+    --login-gradient-to: 211 85% 35%;
+  }
+
+  .dark {
+    --background: 213 30% 10%;
+    --foreground: 210 20% 96%;
+    --card: 213 30% 14%;
+    --card-foreground: 210 20% 96%;
+    --popover: 213 30% 14%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 211 80% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 211 50% 30%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 213 20% 20%;
+    --muted-foreground: 210 15% 60%;
+    --accent: 45 90% 50%;
+    --accent-foreground: 213 30% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 213 20% 22%;
+    --input: 213 20% 22%;
+    --ring: 211 80% 50%;
+    --sidebar-background: 211 85% 12%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 211 80% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 211 60% 20%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 211 40% 20%;
+    --sidebar-ring: 211 80% 50%;
+    --login-gradient-from: 211 85% 10%;
+    --login-gradient-to: 211 85% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .login-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--login-gradient-from)) 0%,
+      hsl(var(--login-gradient-to)) 100%
+    );
+  }
+
+  /* Fondo login: morado izquierda → azul derecha */
+  .login-page {
+    background: linear-gradient(
+      90deg,
+      #5b21b6 0%,
+      #6d28d9 20%,
+      #4f46e5 45%,
+      #2563eb 70%,
+      #1d4ed8 100%
+    );
+  }
+
+  .login-mesh {
+    background:
+      radial-gradient(ellipse 80% 50% at 0% 50%, rgba(139, 92, 246, 0.25) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 50% at 100% 50%, rgba(59, 130, 246, 0.25) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  }
+
+  /* Patrón de conectividad / red (empresa de internet) */
+  .login-network-pattern {
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.03) 0%, transparent 0.15rem),
+      radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.03) 0%, transparent 0.12rem),
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 0.2rem),
+      radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.025) 0%, transparent 0.1rem),
+      radial-gradient(circle at 30% 80%, rgba(255, 255, 255, 0.025) 0%, transparent 0.1rem);
+    background-size: 100% 100%;
+  }
+
+  /* Efecto glass (vidrio) para el cuadro de login */
+  .login-glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+      0 8px 32px rgba(0, 0, 0, 0.35),
+      0 2px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Cuadro login: tono acorde al video de fondo (sin glass) */
+  .login-glass-white {
+    background: rgba(28, 38, 52, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.2) inset,
+      0 16px 48px rgba(0, 0, 0, 0.35),
+      0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .dark .login-page {
+    background: linear-gradient(
+      90deg,
+      #4c1d95 0%,
+      #5b21b6 25%,
+      #3730a3 55%,
+      #1e40af 100%
+    );
+  }
+
+  .dark .login-mesh {
+    background:
+      radial-gradient(ellipse 80% 50% at 0% 50%, rgba(139, 92, 246, 0.15), transparent 50%),
+      radial-gradient(ellipse 60% 60% at 100% 50%, rgba(59, 130, 246, 0.15), transparent 50%);
+  }
+
+  /* Dashboard: header a todo ancho, barra lateral debajo del header */
+  .dashboard-layout .dashboard-layout-sidebar-spacer {
+    height: calc(100vh - var(--header-height, 3.5rem));
+  }
+  .dashboard-layout .dashboard-layout-sidebar-fixed {
+    top: var(--header-height, 3.5rem);
+    bottom: auto;
+    height: calc(100vh - var(--header-height, 3.5rem));
+  }
+
+  /* Dashboard modo claro: barra lateral en tono claro (gris muy suave) */
+  .dashboard-layout {
+    --sidebar-background: 210 20% 96%;
+    --sidebar-foreground: 213 30% 15%;
+    --sidebar-primary: 211 85% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 92%;
+    --sidebar-accent-foreground: 213 30% 15%;
+    --sidebar-border: 210 20% 88%;
+    --sidebar-ring: 211 85% 35%;
+  }
+
+  /* Dashboard modo oscuro: barra lateral con fondo slate */
+  .dark .dashboard-layout {
+    --sidebar-background: 215 28% 17%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 211 80% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 25% 22%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 215 20% 25%;
+    --sidebar-ring: 211 80% 50%;
+  }
+
+  /* Línea entre barra lateral y contenido */
+  .dashboard-layout .dashboard-layout-sidebar-fixed {
+    border-right-color: hsl(var(--sidebar-border));
+  }
+  .dark .dashboard-layout .dashboard-layout-sidebar-fixed {
+    border-right-color: rgb(51 65 85);
+  }
+
+  /* Smooth Map Transitions */
+  .rsm-zoomable-group {
+    transition: transform 1200ms cubic-bezier(0.2, 1, 0.3, 1);
+  }
+}
